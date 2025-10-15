@@ -19,7 +19,10 @@ const Settings: React.FC = () => {
 
   return (
     <>
-      <NameUpdate isModal={toggleName} onClick={() => setToggleName(false)} />
+      <NameUpdate
+        isModal={toggleName}
+        toggleFalse={() => setToggleName(false)}
+      />
       <section className={styles.wrapper}>
         <span className={styles.cross}>
           <Cross />
@@ -28,7 +31,7 @@ const Settings: React.FC = () => {
           <div className={styles.ava_name}>
             <div>
               <img src={urlStatic + user.avatar} alt="img" />
-              <p>name</p>
+              <p>{user.name}</p>
             </div>
           </div>
           <div className={styles.change_ava}>
@@ -40,7 +43,7 @@ const Settings: React.FC = () => {
               <AccountInfoItem
                 icon={nameIcon}
                 label="Имя"
-                value="zxcv"
+                value={user.name}
                 isButton={true}
                 onClick={() => setToggleName(true)}
               />

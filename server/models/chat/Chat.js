@@ -9,6 +9,11 @@ const Chat = sequelize.define("chat", {
     defaultValue: "private",
   },
   description: { type: DataTypes.TEXT, allowNull: true },
+  lastMessageAt: {
+    type: DataTypes.DATE,
+    allowNull: true,
+    defaultValue: null,
+  },
 });
 
 module.exports = Chat;

@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { AuthResponse, AuthStart } from "src/types/main";
+import type { AuthResponse, AuthStart, IUser } from "src/types/main";
 import type { UserState } from "src/types/storeTypes";
 import {
   loginStart,
@@ -62,6 +62,9 @@ const userSlice = createSlice({
     },
     setNewError(state: UserState, action: PayloadAction<string>) {
       state.error = action.payload;
+    },
+    setUser(state: UserState, action: PayloadAction<IUser>) {
+      state.user = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -151,6 +154,7 @@ const userSlice = createSlice({
   },
 });
 
-export const { removeTempUserId, clearError, setNewError } = userSlice.actions;
+export const { removeTempUserId, clearError, setNewError, setUser } =
+  userSlice.actions;
 
 export default userSlice.reducer;

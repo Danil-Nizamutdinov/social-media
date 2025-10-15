@@ -4,6 +4,7 @@ const ApiError = require("../exceptions/apiError");
 const tokenService = require("./tokenService");
 const validator = require("validator");
 const mailService = require("./mailService");
+const fileService = require("./fileService");
 
 const CODE_EXPIRES_MINUTES = 15;
 const RESEND_COOLDOWN_MINUTES = 3;
@@ -53,6 +54,7 @@ class UserService {
       login: tempUser.login,
       password: tempUser.password,
       email: tempUser.email,
+      name: tempUser.name,
     });
 
     await TempUser.destroy({ where: { id: tempUserId } });
@@ -70,6 +72,7 @@ class UserService {
         login: user.login,
         avatar: user.avatar,
         email: user.email,
+        neme: user.name,
       },
       ...tokens,
     };
@@ -211,6 +214,7 @@ class UserService {
       login,
       password: await bcrypt.hash(password, 4),
       email,
+      name: login,
       verificationCode,
       codeExpires,
       resendCooldown,
@@ -281,6 +285,7 @@ class UserService {
         login: user.login,
         avatar: user.avatar,
         email: user.email,
+        name: user.name,
       },
       ...tokens,
     };
@@ -290,6 +295,7 @@ class UserService {
     const token = await tokenService.removeToken(refreshToken);
     return token;
   }
+
   async refresh(refreshToken, res) {
     if (!refreshToken) {
       res.clearCookie("refreshToken");
@@ -319,8 +325,36 @@ class UserService {
         login: user.login,
         avatar: user.avatar,
         email: user.email,
+        name: user.name,
       },
       ...tokens,
+    };
+  }
+
+  async updateName(name, userId) {
+    await User.update({ name }, { where: { id: userId } });
+    const user = await User.findByPk(userId);
+
+    return {
+      id: user.id,
+      login: user.login,
+      avatar: user.avatar,
+      email: user.email,
+      name: user.name,
+    };
+  }
+  async updateAvatar(ava, userId) {
+    const avaName = fileService.moveFile(ava);
+    await User.update({ avatar: avaName }, { where: { id: userId } });
+
+    const user = await User.findByPk(userId);
+
+    return {
+      id: user.id,
+      login: user.login,
+      avatar: user.avatar,
+      email: user.email,
+      name: user.name,
     };
   }
 }

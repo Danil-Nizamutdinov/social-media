@@ -42,6 +42,7 @@ export interface IUser {
   avatar: string;
   login: string;
   email: string;
+  name: string;
   createdAt: string;
   updatedAt: string;
 }

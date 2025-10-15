@@ -7,6 +7,7 @@ import userIcon from "src/assets/user.svg";
 import { logout } from "src/store/reducers/ActionCreators/UserAC";
 import { toggle } from "src/store/reducers/toggleSlice";
 import { ActiveToggle } from "src/types/main";
+import Loading from "src/components/Loading/Loading";
 
 const Profile: React.FC = () => {
   const user = useAppSelector((state) => state.userReducer.user);
@@ -21,13 +22,15 @@ const Profile: React.FC = () => {
     dispatch(toggle(ActiveToggle.SETTINGS));
   };
 
+  if (!user) return <Loading />;
+
   return (
     <div className={styles.wrapper}>
       <div className={styles.profile}>
-        <img src={urlStatic + user?.avatar} alt="img" />
+        <img src={urlStatic + user.avatar} alt="img" />
         <div>
-          <p className={styles.login}>{user?.login}</p>
-          <p className={styles.email}>{user?.email}</p>
+          <p className={styles.name}>{user.name}</p>
+          <p className={styles.email}>{user.email}</p>
         </div>
       </div>
       <div>

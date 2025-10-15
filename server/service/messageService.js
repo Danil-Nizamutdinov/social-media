@@ -9,6 +9,8 @@ class MessageService {
       content,
     });
 
+    await Chat.update({ lastMessageAt: new Date() }, { where: { id: chatId } });
+
     sseService.sendNotification(friendId, "message");
 
     return message;

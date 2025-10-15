@@ -9,7 +9,9 @@ router.post("/registration/verify", userController.verifyRegistration);
 router.post("/login/start", userController.startLogin);
 router.post("/login/verify", userController.verifyLogin);
 router.post("/logout", userController.logout);
-router.get("/refresh", userController.refresh);
+router.post("/name", authMiddleware(), userController.updateName);
+router.post("/avatar", authMiddleware(), userController.updateAvatar);
 router.get("/users", authMiddleware(), userController.getUsers);
+router.get("/refresh", userController.refresh);
 
 module.exports = router;

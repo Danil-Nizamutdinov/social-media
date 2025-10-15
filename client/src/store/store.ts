@@ -7,6 +7,7 @@ import channelApi from "src/services/channelService";
 import chatApi from "src/services/chatService";
 import reactionApi from "src/services/reactionService";
 import contactApi from "src/services/contactService";
+import userApi from "src/services/userService";
 
 const rootReducer = combineReducers({
   [videoApi.reducerPath]: videoApi.reducer,
@@ -14,6 +15,7 @@ const rootReducer = combineReducers({
   [chatApi.reducerPath]: chatApi.reducer,
   [reactionApi.reducerPath]: reactionApi.reducer,
   [contactApi.reducerPath]: contactApi.reducer,
+  [userApi.reducerPath]: userApi.reducer,
   toggleReducer,
   userReducer,
   contactReducer,
@@ -27,7 +29,8 @@ export const store = configureStore({
       channelApi.middleware,
       chatApi.middleware,
       reactionApi.middleware,
-      contactApi.middleware
+      contactApi.middleware,
+      userApi.middleware
     ),
 });
 

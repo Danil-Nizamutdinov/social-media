@@ -6,22 +6,22 @@ import NameUpdateForm from "./NameUpdateForm/NameUpdateForm";
 
 interface NameUpdateProps {
   isModal: boolean;
-  onClick: () => void;
+  toggleFalse: () => void;
 }
 
-const NameUpdate: React.FC<NameUpdateProps> = ({ isModal, onClick }) => {
+const NameUpdate: React.FC<NameUpdateProps> = ({ isModal, toggleFalse }) => {
   return (
     <div
       className={`${styles.modal} ${isModal && styles.modal_active}`}
-      onClick={onClick}
+      onClick={toggleFalse}
     >
       <div onClick={(e) => e.stopPropagation()}>
         <section className={styles.wrapper}>
           <header className={styles.header}>
-            <ButtonImg img={arrow} handleOnClick={onClick} />
+            <ButtonImg img={arrow} handleOnClick={toggleFalse} />
             <h1 className={styles.title}>Редактирование имени</h1>
           </header>
-          <NameUpdateForm onClick={onClick} />
+          <NameUpdateForm onClick={toggleFalse} />
         </section>
       </div>
     </div>

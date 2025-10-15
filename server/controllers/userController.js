@@ -2,6 +2,7 @@ const { Op } = require("sequelize");
 const { User } = require("../models/models");
 const userService = require("../service/userService");
 const channelService = require("../service/channelService");
+const fileService = require("../service/fileService");
 
 class UserController {
   async startRegistration(req, res, next) {
@@ -81,6 +82,27 @@ class UserController {
         maxAge: 30 * 24 * 60 * 60 * 1000,
         httpOnly: true,
       });
+      return res.json(userData);
+    } catch (error) {
+      next(error);
+    }
+  }
+  async updateName(req, res, next) {
+    try {
+      const { name, userId } = req.body;
+      const userData = await userService.updateName(name, userId);
+      return res.json(userData);
+    } catch (error) {
+      next(error);
+    }
+  }
+  async updateAvatar(req, res, next) {
+    try {
+      const { userId } = req.body;
+      const { ava } = req.files;
+
+      const userData = await userService.updateAvatar(ava, userId);
+
       return res.json(userData);
     } catch (error) {
       next(error);
