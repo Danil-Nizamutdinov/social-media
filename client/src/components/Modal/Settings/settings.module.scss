@@ -1,0 +1,75 @@
+@use "src/style/vars.scss" as *;
+
+.wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--background-color-popup);
+
+  display: flex;
+  flex-direction: column;
+  @media (min-width: $mobile) {
+    width: 375px;
+    max-height: 65%;
+    border-radius: 7px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.cross {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+}
+
+.user_info {
+  margin-top: 55px;
+}
+
+.ava_name {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  border-bottom: 7px solid var(--secondary-dark-blue);
+  padding-bottom: 15px;
+  img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+  }
+  p {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+}
+
+.change_ava {
+  border-bottom: 7px solid var(--secondary-dark-blue);
+  padding: 15px;
+}
+
+.title {
+  color: var(--secondary-light-blue);
+}
+
+.account_section {
+  padding: 15px;
+}
+
+.item {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba($color: #000000, $alpha: 0.3);
+}
+
+.info {
+  background: var(--secondary-dark-blue);
+  padding: 15px;
+  p {
+    color: var(--gray);
+    font-size: 12px;
+  }
+}

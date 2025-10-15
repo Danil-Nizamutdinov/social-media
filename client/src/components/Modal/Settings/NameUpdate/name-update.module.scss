@@ -1,0 +1,50 @@
+@use "src/style/vars.scss" as *;
+
+.modal {
+  position: fixed;
+  opacity: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  transition: 0.1s all;
+}
+
+.modal_active {
+  opacity: 1;
+  pointer-events: all;
+  z-index: 4;
+}
+
+.wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--background-color-popup);
+  display: flex;
+  flex-direction: column;
+
+  padding: 15px 20px;
+  @media (min-width: $mobile) {
+    width: 320px;
+    max-height: 25%;
+    border-radius: 7px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .title {
+    font-size: 14px;
+  }
+}

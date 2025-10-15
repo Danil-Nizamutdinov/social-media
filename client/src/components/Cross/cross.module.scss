@@ -1,0 +1,28 @@
+.cross {
+  position: relative;
+  width: 24px;
+  height: 24px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    background-color: #fff;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 7px;
+  }
+
+  &::before {
+    width: 100%;
+    height: 1px;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  &::after {
+    width: 100%;
+    height: 1px;
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+}

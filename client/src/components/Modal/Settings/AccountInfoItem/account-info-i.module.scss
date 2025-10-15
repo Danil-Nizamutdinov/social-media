@@ -1,0 +1,27 @@
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item_info {
+  display: flex;
+  align-items: center;
+}
+
+.label {
+  margin-left: 10px;
+}
+
+.value {
+  color: var(--secondary-light-blue);
+}
+
+.btn {
+  width: 100%;
+  .text {
+    color: var(--gray);
+    font-size: 12px;
+    text-align: start;
+  }
+}

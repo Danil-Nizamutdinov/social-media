@@ -1,0 +1,12 @@
+.label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  p {
+    color: var(--secondary-light-blue);
+    margin-left: 5px;
+  }
+  input {
+    display: none;
+  }
+}
